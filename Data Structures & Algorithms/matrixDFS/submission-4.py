@@ -1,0 +1,24 @@
+
+
+class Solution:
+    def countPaths(self, grid: List[List[int]]) -> int:
+        visited = set()
+        memo = [[-1] * len(grid[0])] * len(grid)
+        def dfs(r, c):
+            if (r < 0 or c < 0 or r == len(grid) or c == len(grid[0])  or grid[r][c] == 1 or (r, c) in visited):
+                return 0  # Out of bounds/ blocked/ visited
+            if r == len(grid) - 1 and c == len(grid[0]) - 1:
+                return 1  # Valid
+            if memo[r][c] != -1:
+                return memo[r][c]
+            visited.add((r, c))
+            memo[r][c] = (
+                    dfs(r - 1, c) +
+                    dfs(r + 1, c) +
+                    dfs(r, c - 1) +
+                    dfs(r, c + 1)
+            )
+            visited.remove((r, c))  # Free for other paths
+            return memo[r][c]
+
+        return dfs(0, 0)
